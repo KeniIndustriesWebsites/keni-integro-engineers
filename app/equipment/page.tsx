@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { Search, MapPin, ArrowRight, Phone } from "lucide-react"
-
+import { motion, Variants, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 
 const equipment = [
@@ -174,6 +174,39 @@ const equipment = [
 ]
 
 export default function EquipmentPage() {
+  const fadeIn: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { duration: 0.6 }
+    }
+  }
+
+  const staggerContainer: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2
+      }
+    }
+  }
+
+  const cardVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 15
+      }
+    }
+  }
+
   const [searchTerm, setSearchTerm] = useState("")
   const [categoryFilter, setCategoryFilter] = useState("all")
   const [sizeFilter, setSizeFilter] = useState("all")
@@ -193,18 +226,32 @@ export default function EquipmentPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-white shadow-sm">
+      <motion.div 
+        className="bg-white shadow-sm"
+        initial="hidden"
+        animate="visible"
+        variants={fadeIn}
+      >
         <div className="container mx-auto px-4 py-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Construction Equipment</h1>
           <p className="text-xl text-gray-600">Find the perfect machinery for your construction project</p>
         </div>
-      </div>
+      </motion.div>
 
       <div className="container mx-auto px-4 py-8">
         {/* Search and Filters */}
-        <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+        <motion.div 
+          className="bg-white rounded-lg shadow-sm p-6 mb-8"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
           <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="relative lg:col-span-2">
+            <motion.div 
+              className="relative lg:col-span-2"
+              whileHover={{ scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
               <Input
                 placeholder="Search equipment..."
@@ -212,131 +259,210 @@ export default function EquipmentPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
               />
-            </div>
-            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger>
-                <SelectValue placeholder="Category" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Categories</SelectItem>
-                <SelectItem value="Excavators">Excavators</SelectItem>
-                <SelectItem value="Backhoe Loaders">Backhoe Loaders</SelectItem>
-                <SelectItem value="Cranes">Cranes</SelectItem>
-                <SelectItem value="Bulldozers">Bulldozers</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={sizeFilter} onValueChange={setSizeFilter}>
-              <SelectTrigger>
-                <SelectValue placeholder="Size" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Sizes</SelectItem>
-                <SelectItem value="Small">Small</SelectItem>
-                <SelectItem value="Medium">Medium</SelectItem>
-                <SelectItem value="Large">Large</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={availabilityFilter} onValueChange={setAvailabilityFilter}>
-              <SelectTrigger>
-                <SelectValue placeholder="Availability" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All</SelectItem>
-                <SelectItem value="Available">Available</SelectItem>
-                <SelectItem value="Rented">Rented</SelectItem>
-              </SelectContent>
-            </Select>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 300 }}>
+              <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Category" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Categories</SelectItem>
+                  <SelectItem value="Excavators">Excavators</SelectItem>
+                  <SelectItem value="Backhoe Loaders">Backhoe Loaders</SelectItem>
+                  <SelectItem value="Cranes">Cranes</SelectItem>
+                  <SelectItem value="Bulldozers">Bulldozers</SelectItem>
+                </SelectContent>
+              </Select>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 300 }}>
+              <Select value={sizeFilter} onValueChange={setSizeFilter}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Size" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Sizes</SelectItem>
+                  <SelectItem value="Small">Small</SelectItem>
+                  <SelectItem value="Medium">Medium</SelectItem>
+                  <SelectItem value="Large">Large</SelectItem>
+                </SelectContent>
+              </Select>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.02 }} transition={{ type: "spring", stiffness: 300 }}>
+              <Select value={availabilityFilter} onValueChange={setAvailabilityFilter}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Availability" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All</SelectItem>
+                  <SelectItem value="Available">Available</SelectItem>
+                  <SelectItem value="Rented">Rented</SelectItem>
+                </SelectContent>
+              </Select>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Results */}
-        <div className="mb-6">
+        <motion.div 
+          className="mb-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+        >
           <p className="text-gray-600">
             Showing {filteredEquipment.length} of {equipment.length} equipment
           </p>
-        </div>
+        </motion.div>
 
         {/* Equipment Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredEquipment.map((item) => (
-            <Card key={item.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-              <CardHeader className="p-0">
-                <div className="relative">
-                  <img src={item.image || "/placeholder.svg"} alt={item.name} className="w-full h-48 object-cover" />
-                  <Badge
-                    className={`absolute top-4 right-4 ${
-                      item.availability === "Available"
-                        ? "bg-green-500 hover:bg-green-600"
-                        : "bg-red-500 hover:bg-red-600"
-                    }`}
-                  >
-                    {item.availability}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="p-6">
-                <div className="mb-4">
-                  <Badge variant="secondary" className="mb-2">
-                    {item.category}
-                  </Badge>
-                  <CardTitle className="text-xl mb-2">{item.name}</CardTitle>
-                  <div className="flex items-center text-sm text-gray-600 mb-3">
-                    <MapPin className="h-4 w-4 mr-1" />
-                    {item.location}
-                  </div>
-                </div>
-
-                <div className="space-y-2 mb-4">
-                  {item.specifications.map((spec, index) => (
-                    <div key={index} className="text-sm text-gray-600 flex items-center">
-                      <div className="w-2 h-2 bg-blue-600 rounded-full mr-2"></div>
-                      {spec}
+        <motion.div 
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+        >
+          <AnimatePresence>
+            {filteredEquipment.map((item) => (
+              <motion.div
+                key={item.id}
+                variants={cardVariants}
+                layout
+                whileHover={{ scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 200 }}
+              >
+                <Card className="overflow-hidden hover:shadow-lg transition-shadow">
+                  <CardHeader className="p-0">
+                    <div className="relative">
+                      <motion.img 
+                        src={item.image || "/placeholder.svg"} 
+                        alt={item.name} 
+                        className="w-full h-48 object-cover"
+                        whileHover={{ scale: 1.05 }}
+                        transition={{ duration: 0.3 }}
+                      />
+                      <motion.div
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.2 }}
+                      >
+                        <Badge
+                          className={`absolute top-4 right-4 ${
+                            item.availability === "Available"
+                              ? "bg-green-500 hover:bg-green-600"
+                              : "bg-red-500 hover:bg-red-600"
+                          }`}
+                        >
+                          {item.availability}
+                        </Badge>
+                      </motion.div>
                     </div>
-                  ))}
-                </div>
+                  </CardHeader>
+                  <CardContent className="p-6">
+                    <motion.div 
+                      className="mb-4"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.3 }}
+                    >
+                      <Badge variant="secondary" className="mb-2">
+                        {item.category}
+                      </Badge>
+                      <CardTitle className="text-xl mb-2">{item.name}</CardTitle>
+                      <motion.div 
+                        className="flex items-center text-sm text-gray-600 mb-3"
+                        whileHover={{ x: 5 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                      >
+                        <MapPin className="h-4 w-4 mr-1" />
+                        {item.location}
+                      </motion.div>
+                    </motion.div>
 
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Daily:</span>
-                    <span className="font-semibold text-blue-600">{item.dailyRate}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Weekly:</span>
-                    <span className="font-semibold text-blue-600">{item.weeklyRate}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Monthly:</span>
-                    <span className="font-semibold text-blue-600">{item.monthlyRate}</span>
-                  </div>
-                </div>
-              </CardContent>
-              <CardFooter className="p-6 pt-0">
-                <Button asChild className="w-full">
-                    <a href="tel:+919053154053">
-                      <Phone className="mr-2 h-4 w-4" />
-                      Call Now: +91 9053154053
-                    </a>
-                  </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+                    <motion.div 
+                      className="space-y-2 mb-4"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.4 }}
+                    >
+                      {item.specifications.map((spec, index) => (
+                        <motion.div 
+                          key={index} 
+                          className="text-sm text-gray-600 flex items-center"
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.1 * index }}
+                        >
+                          <div className="w-2 h-2 bg-blue-600 rounded-full mr-2"></div>
+                          {spec}
+                        </motion.div>
+                      ))}
+                    </motion.div>
+
+                    <motion.div 
+                      className="space-y-2"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.5 }}
+                    >
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Daily:</span>
+                        <span className="font-semibold text-blue-600">{item.dailyRate}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Weekly:</span>
+                        <span className="font-semibold text-blue-600">{item.weeklyRate}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Monthly:</span>
+                        <span className="font-semibold text-blue-600">{item.monthlyRate}</span>
+                      </div>
+                    </motion.div>
+                  </CardContent>
+                  <CardFooter className="p-6 pt-0">
+                    <motion.div 
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                      className="w-full"
+                    >
+                      <Button asChild className="w-full">
+                        <a href="tel:+919053154053">
+                          <Phone className="mr-2 h-4 w-4" />
+                          Call Now: +91 9053154053
+                        </a>
+                      </Button>
+                    </motion.div>
+                  </CardFooter>
+                </Card>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
         {filteredEquipment.length === 0 && (
-          <div className="text-center py-12">
+          <motion.div 
+            className="text-center py-12"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
             <p className="text-gray-500 text-lg">No equipment found matching your criteria.</p>
-            <Button
-              onClick={() => {
-                setSearchTerm("")
-                setCategoryFilter("all")
-                setSizeFilter("all")
-                setAvailabilityFilter("all")
-              }}
-              className="mt-4"
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 300 }}
             >
-              Clear Filters
-            </Button>
-          </div>
+              <Button
+                onClick={() => {
+                  setSearchTerm("")
+                  setCategoryFilter("all")
+                  setSizeFilter("all")
+                  setAvailabilityFilter("all")
+                }}
+                className="mt-4"
+              >
+                Clear Filters
+              </Button>
+            </motion.div>
+          </motion.div>
         )}
       </div>
     </div>

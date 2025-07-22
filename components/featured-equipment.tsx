@@ -1,8 +1,11 @@
+'use client'
+
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, MapPin } from "lucide-react"
+import { motion, AnimatePresence } from "framer-motion"
 
 const featuredEquipment = [
   {
@@ -74,92 +77,161 @@ const featuredEquipment = [
 ]
 
 export function FeaturedEquipment() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.3
+      }
+    }
+  }
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5
+      }
+    }
+  }
+
   return (
     <section className="py-20 bg-gray-50">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Featured Equipment</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Discover our premium collection of construction machinery, maintained to the highest standards and ready for
             your projects.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <motion.div 
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           {featuredEquipment.map((equipment) => (
-            <Card key={equipment.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-              <CardHeader className="p-0">
-                <div className="relative">
-                  <img
-                    src={equipment.image || "/placeholder.svg"}
-                    alt={equipment.name}
-                    className="w-full h-48 object-cover"
-                  />
-                  <Badge
-                    className={`absolute top-4 right-4 ${
-                      equipment.availability === "Available"
-                        ? "bg-green-500 hover:bg-green-600"
-                        : "bg-red-500 hover:bg-red-600"
-                    }`}
+            <motion.div
+              key={equipment.id}
+              variants={itemVariants}
+              whileHover={{ 
+                scale: 1.03,
+                transition: { type: "spring", stiffness: 300 }
+              }}
+            >
+              <Card className="overflow-hidden hover:shadow-lg transition-shadow">
+                <CardHeader className="p-0">
+                  <div className="relative">
+                    <motion.img
+                      src={equipment.image || "/placeholder.svg"}
+                      alt={equipment.name}
+                      className="w-full h-48 object-cover"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                    <motion.div
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.5 }}
+                    >
+                      <Badge
+                        className={`absolute top-4 right-4 ${
+                          equipment.availability === "Available"
+                            ? "bg-green-500 hover:bg-green-600"
+                            : "bg-red-500 hover:bg-red-600"
+                        }`}
+                      >
+                        {equipment.availability}
+                      </Badge>
+                    </motion.div>
+                  </div>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="mb-4">
+                    <Badge variant="secondary" className="mb-2">
+                      {equipment.category}
+                    </Badge>
+                    <CardTitle className="text-xl mb-2">{equipment.name}</CardTitle>
+                    <motion.div 
+                      className="flex items-center text-sm text-gray-600 mb-3"
+                      whileHover={{ x: 5 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      <MapPin className="h-4 w-4 mr-1" />
+                      {equipment.location}
+                    </motion.div>
+                  </div>
+
+                  <div className="space-y-2 mb-4">
+                    {equipment.specifications.map((spec, index) => (
+                      <motion.div 
+                        key={index} 
+                        className="text-sm text-gray-600 flex items-center"
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.1 * index }}
+                      >
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mr-2"></div>
+                        {spec}
+                      </motion.div>
+                    ))}
+                  </div>
+
+                  <motion.div 
+                    className="space-y-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.6 }}
                   >
-                    {equipment.availability}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="p-6">
-                <div className="mb-4">
-                  <Badge variant="secondary" className="mb-2">
-                    {equipment.category}
-                  </Badge>
-                  <CardTitle className="text-xl mb-2">{equipment.name}</CardTitle>
-                  <div className="flex items-center text-sm text-gray-600 mb-3">
-                    <MapPin className="h-4 w-4 mr-1" />
-                    {equipment.location}
-                  </div>
-                </div>
-
-                <div className="space-y-2 mb-4">
-                  {equipment.specifications.map((spec, index) => (
-                    <div key={index} className="text-sm text-gray-600 flex items-center">
-                      <div className="w-2 h-2 bg-blue-600 rounded-full mr-2"></div>
-                      {spec}
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Daily:</span>
+                      <span className="font-semibold text-blue-600">{equipment.dailyRate}</span>
                     </div>
-                  ))}
-                </div>
-
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Daily:</span>
-                    <span className="font-semibold text-blue-600">{equipment.dailyRate}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Weekly:</span>
-                    <span className="font-semibold text-blue-600">{equipment.weeklyRate}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-600">Monthly:</span>
-                    <span className="font-semibold text-blue-600">{equipment.monthlyRate}</span>
-                  </div>
-                </div>
-              </CardContent>
-              <CardFooter className="p-6 pt-0">
-                <Button asChild className="w-full">
-                  <Link href={`/equipment/${equipment.id}`}>
-                    View Details <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Weekly:</span>
+                      <span className="font-semibold text-blue-600">{equipment.weeklyRate}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Monthly:</span>
+                      <span className="font-semibold text-blue-600">{equipment.monthlyRate}</span>
+                    </div>
+                  </motion.div>
+                </CardContent>
+                <CardFooter className="p-6 pt-0">
+                  <Button asChild className="w-full">
+                    <Link href={`/equipment/${equipment.id}`}>
+                      View Details <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="text-center">
+        <motion.div 
+          className="text-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+        >
           <Button size="lg" asChild>
             <Link href="/equipment">
               View All Equipment <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
-        </div>
+        </motion.div>
       </div>
     </section>
   )
