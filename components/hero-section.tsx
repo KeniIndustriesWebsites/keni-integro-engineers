@@ -31,7 +31,6 @@ export function HeroSection() {
                 asChild
                 className="border-white text-white hover:bg-white hover:text-blue-600 bg-transparent"
               >
-                <Link href="/quote">Get Free Quote</Link>
               </Button>
             </div>
 

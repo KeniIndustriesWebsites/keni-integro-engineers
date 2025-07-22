@@ -279,9 +279,6 @@ export default function AboutPage() {
             Join hundreds of satisfied customers who trust Integro Engineers for their construction equipment needs
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" asChild className="bg-yellow-500 hover:bg-yellow-600 text-black">
-              <Link href="/quote">Get Free Quote</Link>
-            </Button>
             <Button
               size="lg"
               variant="outline"

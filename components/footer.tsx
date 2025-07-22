@@ -9,13 +9,7 @@ export function Footer() {
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-                <div className="text-white font-bold">IE</div>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold">Integro Engineers</h3>
-                <p className="text-sm text-gray-400">& Constructions Pvt. Ltd.</p>
-              </div>
+              <img src="/logo.jpeg" alt="logo" className="h-10" />
             </div>
             <p className="text-gray-400">
               Machinery Rental services with a commitment to quality and reliability.

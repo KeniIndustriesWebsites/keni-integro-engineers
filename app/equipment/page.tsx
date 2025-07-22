@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
-import { Search, MapPin, ArrowRight } from "lucide-react"
+import { Search, MapPin, ArrowRight, Phone } from "lucide-react"
+
 import Link from "next/link"
 
 const equipment = [
@@ -311,10 +312,11 @@ export default function EquipmentPage() {
               </CardContent>
               <CardFooter className="p-6 pt-0">
                 <Button asChild className="w-full">
-                  <Link href={`/equipment/${item.id}`}>
-                    View Details <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
+                    <a href="tel:+919053154053">
+                      <Phone className="mr-2 h-4 w-4" />
+                      Call Now: +91 9053154053
+                    </a>
+                  </Button>
               </CardFooter>
             </Card>
           ))}
